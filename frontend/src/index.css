@@ -4893,3 +4893,27 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .lp-list .lp-card{padding:4px 6px;gap:3px}
 .lp-list .lp-card i{height:5px}
 @media (prefers-reduced-motion:reduce){.lp-opt:active{transform:none}}
+
+/* Nutrition and sleep (views/Fuel.jsx) */
+.fuel-meter{margin-top:8px}
+.fuel-track{height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden;margin-top:4px}
+.fuel-fill{height:100%;border-radius:4px;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.fuel-fill{transition:none}}
+.fuel-kcal{font-variant-numeric:tabular-nums}
+.fuel-kcal .muted{font-size:var(--fs-callout);font-weight:400}
+.fuel-bars{display:flex;gap:4px;align-items:stretch;height:120px;margin-top:8px}
+.fuel-bar{flex:1;display:flex;flex-direction:column;min-width:0}
+.fuel-bar-col{flex:1;position:relative;display:flex;align-items:flex-end}
+.fuel-bar-fill{width:100%;border-radius:4px 4px 0 0;min-height:2px}
+.fuel-goal{position:absolute;left:-2px;right:-2px;border-top:2px dashed var(--label-2);opacity:.6}
+.fuel-bar-d{text-align:center;font-size:var(--fs-caption);color:var(--label-2);margin-top:2px}
+.fuel-form{display:grid;gap:8px}
+.fuel-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
+.fuel-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fuel-grid2 label{display:grid;gap:4px}
+.fuel-time{max-width:120px}
+.fuel-shop{gap:10px;align-items:center}
+.fuel-shop.got span{text-decoration:line-through;opacity:.55}
+.fuel-target{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+.fuel-target div{display:grid;background:var(--surface-2);border-radius:var(--r-sm);padding:8px 10px}
+.fuel-target b{font-size:var(--fs-title3)}

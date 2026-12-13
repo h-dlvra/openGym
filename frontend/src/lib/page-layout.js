@@ -18,6 +18,7 @@ import { isOn } from './modules.js'
 export const PAGES = {
   home: [
     { id: 'recap', label: 'Your week' },
+    { id: 'fuel', label: 'Nutrition and sleep', needs: 'nutrition' },
     { id: 'recovery', label: 'Recovery tips', needs: 'health' },
     { id: 'deload', label: 'Deload week' },
     { id: 'challenges', label: 'Challenges' },
