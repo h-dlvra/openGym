@@ -51,7 +51,8 @@ describe('page layout (Home and Stats, #1119)', () => {
     const got = orderedCards(s, 'home').map(c => c.id)
     expect(got.slice(0, 2)).toEqual(['streak', 'recap'])
     expect(got).toHaveLength(ids('home').length)
-    expect(got.indexOf('recovery')).toBe(got.indexOf('recap') + 1)
+    expect(got.indexOf('fuel')).toBe(got.indexOf('recap') + 1)
+    expect(got.indexOf('recovery')).toBe(got.indexOf('fuel') + 1)
   })
 
   it('ignores ids it does not know', () => {
@@ -87,9 +88,9 @@ describe('placeCard (a drag in the Customize sheet)', () => {
   it('puts a card after the one it was dropped on going down, before it going up', () => {
     const s = {}
     expect(placeCard(s, 'home', 'recap', 'challenges')).toBe(true)
-    expect(orderedCards(s, 'home').map(c => c.id).slice(0, 4)).toEqual(['recovery', 'deload', 'challenges', 'recap'])
+    expect(orderedCards(s, 'home').map(c => c.id).slice(0, 5)).toEqual(['fuel', 'recovery', 'deload', 'challenges', 'recap'])
     expect(placeCard(s, 'home', 'streak', 'recovery')).toBe(true)
-    expect(orderedCards(s, 'home').map(c => c.id)[0]).toBe('streak')
+    expect(orderedCards(s, 'home').map(c => c.id).slice(0, 3)).toEqual(['fuel', 'streak', 'recovery'])
     expect(placeCard(s, 'home', 'streak', 'streak')).toBe(false)
     expect(placeCard(s, 'home', 'nope', 'streak')).toBe(false)
   })

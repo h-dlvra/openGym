@@ -39,6 +39,7 @@ import { FastingLine } from '../components/SisterApps.jsx'
 import { ChallengesCard } from '../components/Challenges.jsx'
 import { isOn } from '../lib/modules.js'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
+import { FuelHomeCard } from '../components/FuelHomeCard.jsx'
 
 // Home = what to do now + a quick glance. Deep charts & history live in Stats.
 export default function Home() {
@@ -272,6 +273,8 @@ export default function Home() {
     <Arranged page="home" S={S} items={[
       // Monday: Your week; the 1st: Your month (lib/recap.js). Off in Settings → Look & Home.
       { id: 'recap', node: <RecapHomeCard S={S} /> },
+      // Today's calories, protein and last night's sleep (lib/fuel.js, views/Fuel.jsx).
+      { id: 'fuel', node: on('nutrition') && <FuelHomeCard S={S} /> },
       // What has rested and what is still recovering, kindly (lib/recovery-hint.js).
       { id: 'recovery', node: on('health') && <RecoveryHint S={S} /> },
       // A deload week now or next, or a lighter week suggested (lib/deload-cycle.js).
