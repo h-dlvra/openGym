@@ -220,7 +220,7 @@ function OwnRecipe({ close, initial }) {
       <div className="chips fit">{KINDS.map(k => { const on = r.kind.includes(k)
         return <button key={k} type="button" className={'chip nocap' + (on ? ' on' : '')} aria-pressed={on}
           onClick={() => setR({ ...r, kind: on ? r.kind.filter(x => x !== k) : [...r.kind, k] })}>{t(KIND_LABEL[k])}</button> })}</div>
-      <div className="fuel-grid4">{inp('portions', t('Portions'))}{inp('k', t('kcal per portion'))}{inp('p', t('Protein g'))}{inp('c', t('Carbs g'))}</div>
+      <div className="fuel-grid4">{inp('portions', t('Portions'))}{inp('k', t('kcal per portion'))}{inp('p', t('Protein g'))}{inp('c', t('Carbs g'))}{inp('f', t('Fat g'))}</div>
       <textarea className="input" rows={5} value={r.ing} placeholder={t('One ingredient per line for the whole batch, like: 500 g chicken')} aria-label={t('Ingredients')}
         onChange={e => setR({ ...r, ing: e.target.value })} />
       <Button variant="primary" onClick={save}>{t('Save')}</Button>
@@ -276,6 +276,8 @@ function MyDay({ S }) {
     {tot.k > 0 && <>
       <Meter label={t('Calories')} value={tot.k} of={tg?.kcal} unit="kcal" tint="var(--acc)" />
       <Meter label={t('Protein')} value={tot.p} of={tg?.p} unit="g" tint="var(--red)" />
+      <Meter label={t('Carbs')} value={tot.c} of={tg?.c} unit="g" tint="var(--yellow)" />
+      <Meter label={t('Fat')} value={tot.f} of={tg?.f} unit="g" tint="var(--teal)" />
     </>}
     <div className="row" style={{ gap: 8, marginTop: 10 }}>
       {open && <Button variant="primary" icon="sparkles" onClick={() => suggest(false)}>{t('Suggest my day')}</Button>}

@@ -63,6 +63,18 @@ Open Images dataset, cropped to a square and resized:
 | `tuna-sandwich` | [Tuna Melt 3](https://www.flickr.com/photos/mosespreciado/6870374851) | [mosespreciado](https://www.flickr.com/people/mosespreciado/) |
 | `banana-bread` | [Banana Bread French Toast](https://www.flickr.com/photos/thrivingveg/10233964055) | [Scott Veg](https://www.flickr.com/people/thrivingveg/) |
 | `almonds-chocolate` | [May 12, 2013 at 12:53PM](https://www.flickr.com/photos/aryaziai/8731999161) | [Arya Ziai](https://www.flickr.com/people/aryaziai/) |
+| `porridge` | [Bacon banana rice pudding with Marcona almonds and Nutella - Vera - Baconfest 2013.jpg](https://www.flickr.com/photos/opacity/8673215959) | [opacity](https://www.flickr.com/people/opacity/) |
+| `crepes` | [End result. #swedish #pancakes #swedishpancakes](https://www.flickr.com/photos/acrookston/8587642664) | [Andrew Crookston](https://www.flickr.com/people/acrookston/) |
+| `jam-toast` | [Making grilled #pimentocheese sandwiches today. #delicious @palmettocheese](https://www.flickr.com/photos/pimentocheese/16085469113) | [Palmetto Cheese](https://www.flickr.com/people/pimentocheese/) |
+| `fruit-salad` | [Colourful fruit platter](https://www.flickr.com/photos/10154402@N03/5312793384) | [Bruce Guenter](https://www.flickr.com/people/10154402@N03/) |
+| `mango-smoothie` | [I finally got my freakin' bellini!](https://www.flickr.com/photos/dachis/20672128581) | [Adam Dachis](https://www.flickr.com/people/dachis/) |
+| `almonds-raisins` | [almonds and raisons](https://www.flickr.com/photos/82066314@N06/9472554917) | [Iqbal Osman](https://www.flickr.com/people/82066314@N06/) |
+| `oat-bars` | [Mincemeat Flapjacks](https://www.flickr.com/photos/beckayork/5245712269) | [Beck](https://www.flickr.com/people/beckayork/) |
+| `tomato-pasta` | [Chilli Crab Spaghettini](https://www.flickr.com/photos/z_wenjie/6028626541) | [Wenjie, Zhang  A Certain Slant of Light](https://www.flickr.com/people/z_wenjie/) |
+| `chickpea-curry` | [Chana masala #graodebico #chickpeas #chana #masala #comida #indian #food #jantar #serranegra](https://www.flickr.com/photos/markhillary/10715022934) | [Mark Hillary](https://www.flickr.com/people/markhillary/) |
+| `egg-fried-rice` | [홍대 연남동 하하 중식](https://www.flickr.com/photos/112024099@N03/16587151224) | [chomjong](https://www.flickr.com/people/112024099@N03/) |
+| `couscous` | [Cous Cous Salad](https://www.flickr.com/photos/30360780@N02/4902388188) | [sushi♥ina](https://www.flickr.com/people/30360780@N02/) |
+| `gnocchi` | [gnocchi](https://www.flickr.com/photos/kobakou/169304937) | [kobakou](https://www.flickr.com/people/kobakou/) |
 
 `chicken-rice`, `bolognese`, `chili`, `salmon` and `omelette` were generated with Canva's AI image
 tool.

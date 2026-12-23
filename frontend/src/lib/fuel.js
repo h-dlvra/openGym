@@ -240,6 +240,31 @@ export const RECIPES = [
     ing: [{ n: 'Banana', q: 3, u: '' }, { n: 'Flour', q: 200, u: 'g' }, { n: 'Oats', q: 60, u: 'g' }, { n: 'Eggs', q: 2, u: '' }, { n: 'Butter', q: 80, u: 'g' }, { n: 'Honey', q: 80, u: 'g' }] },
   { id: 'almonds-chocolate', kind: ['snack'], n: 'Almonds and dark chocolate', portions: 1, k: 405, p: 10, c: 21, f: 32,
     ing: [{ n: 'Almonds', q: 40, u: 'g' }, { n: 'Dark chocolate', q: 30, u: 'g' }] },
+  // Mostly carbohydrate, light on protein: what a day needs beside the meat and the shakes.
+  { id: 'porridge', kind: ['breakfast'], n: 'Banana and raisin porridge', portions: 1, k: 665, p: 21, c: 114, f: 15,
+    ing: [{ n: 'Oats', q: 80, u: 'g' }, { n: 'Whole milk', q: 250, u: 'ml' }, { n: 'Banana', q: 1, u: '' }, { n: 'Raisins', q: 25, u: 'g' }, { n: 'Honey', q: 10, u: 'g' }] },
+  { id: 'crepes', kind: ['breakfast', 'snack'], n: 'Crêpes with jam and red berries', portions: 4, k: 545, p: 16, c: 82, f: 16,
+    ing: [{ n: 'Flour', q: 250, u: 'g' }, { n: 'Whole milk', q: 500, u: 'ml' }, { n: 'Eggs', q: 3, u: '' }, { n: 'Butter', q: 30, u: 'g' }, { n: 'Jam', q: 160, u: 'g' }, { n: 'Red berries', q: 300, u: 'g' }] },
+  { id: 'jam-toast', kind: ['breakfast', 'snack'], n: 'Peanut butter and jam sandwich', portions: 1, k: 460, p: 15, c: 70, f: 13,
+    ing: [{ n: 'Wholemeal bread', q: 100, u: 'g' }, { n: 'Peanut butter', q: 20, u: 'g' }, { n: 'Jam', q: 40, u: 'g' }] },
+  { id: 'fruit-salad', kind: ['snack'], n: 'Fruit salad with honey', portions: 1, k: 225, p: 2, c: 54, f: 1,
+    ing: [{ n: 'Mixed fruit', q: 300, u: 'g' }, { n: 'Honey', q: 20, u: 'g' }] },
+  { id: 'mango-smoothie', kind: ['snack', 'breakfast'], n: 'Mango and banana smoothie', portions: 1, k: 325, p: 3, c: 77, f: 1,
+    ing: [{ n: 'Mango', q: 200, u: 'g' }, { n: 'Banana', q: 1, u: '' }, { n: 'Orange juice', q: 200, u: 'ml' }] },
+  { id: 'almonds-raisins', kind: ['snack'], n: 'Almonds and raisins', portions: 1, k: 330, p: 7, c: 51, f: 12,
+    ing: [{ n: 'Almonds', q: 25, u: 'g' }, { n: 'Raisins', q: 60, u: 'g' }] },
+  { id: 'oat-bars', kind: ['snack'], n: 'Oat and raisin bars', portions: 8, k: 325, p: 5, c: 47, f: 13,
+    ing: [{ n: 'Oats', q: 300, u: 'g' }, { n: 'Butter', q: 100, u: 'g' }, { n: 'Honey', q: 150, u: 'g' }, { n: 'Raisins', q: 100, u: 'g' }] },
+  { id: 'tomato-pasta', kind: ['main'], n: 'Pasta with tomato sauce', portions: 4, k: 640, p: 22, c: 101, f: 15,
+    ing: [{ n: 'Pasta (dry)', q: 500, u: 'g' }, { n: 'Tomato passata', q: 700, u: 'g' }, { n: 'Olive oil', q: 40, u: 'ml' }, { n: 'Parmesan', q: 40, u: 'g' }, { n: 'Onion', q: 1, u: '' }] },
+  { id: 'chickpea-curry', kind: ['main'], n: 'Chickpea curry with rice', portions: 4, k: 685, p: 19, c: 111, f: 17,
+    ing: [{ n: 'Chickpeas (drained)', q: 480, u: 'g' }, { n: 'Basmati rice (dry)', q: 400, u: 'g' }, { n: 'Coconut milk', q: 300, u: 'ml' }, { n: 'Chopped tomatoes', q: 400, u: 'g' }, { n: 'Onion', q: 1, u: '' }] },
+  { id: 'egg-fried-rice', kind: ['main'], n: 'Egg fried rice with vegetables', portions: 4, k: 580, p: 18, c: 89, f: 16,
+    ing: [{ n: 'Basmati rice (dry)', q: 400, u: 'g' }, { n: 'Eggs', q: 4, u: '' }, { n: 'Peas', q: 200, u: 'g' }, { n: 'Carrots', q: 200, u: 'g' }, { n: 'Olive oil', q: 40, u: 'ml' }, { n: 'Soy sauce', q: 40, u: 'ml' }] },
+  { id: 'couscous', kind: ['main'], n: 'Vegetable couscous', portions: 4, k: 570, p: 19, c: 91, f: 13,
+    ing: [{ n: 'Couscous (dry)', q: 400, u: 'g' }, { n: 'Chickpeas (drained)', q: 240, u: 'g' }, { n: 'Red pepper', q: 2, u: '' }, { n: 'Courgette', q: 2, u: '' }, { n: 'Olive oil', q: 40, u: 'ml' }] },
+  { id: 'gnocchi', kind: ['main'], n: 'Gnocchi with tomato sauce', portions: 3, k: 660, p: 21, c: 107, f: 15,
+    ing: [{ n: 'Gnocchi', q: 800, u: 'g' }, { n: 'Tomato passata', q: 500, u: 'g' }, { n: 'Mozzarella', q: 125, u: 'g' }, { n: 'Olive oil', q: 15, u: 'ml' }] },
 ]
 // The recipe names and ingredient names above are English source strings: t() them where shown.
 export const BUILT_IN = new Set(RECIPES.map(r => r.id))
@@ -354,52 +379,70 @@ export const portionOf = (r, q = 1) => ({ k: r0(r.k * q), p: r1(r.p * q), c: r1(
 /** The day's total if the plan is followed: everything logged plus the picks not eaten yet. */
 export const dayPlanTotals = (S, iso) => totalsOf([...foodOn(S, iso), ...dayMealsOf(S, iso).filter(m => m.r && !m.eaten).map(m => portionOf(m.r, m.q))])
 
-const SUGGEST_PER_MEAL = 7   // dishes weighed per meal: 7^5 days is instant, and there is always another idea
+// How far a day is from the target, 0 when it lands on it. Calories weigh most. Protein counts
+// both ways: too little costs muscle, too much takes the place of the carbohydrate.
+const dayMiss = (tot, tg) => {
+  const off = m => (tot[m] - tg[m]) / Math.max(1, tg[m])
+  return 3 * Math.abs(off('kcal')) + (off('p') < 0 ? 2 : 1) * Math.abs(off('p')) + Math.abs(off('c')) + Math.abs(off('f'))
+}
+// A small seeded random (mulberry32): the same seed always gives the same day.
+const seeded = a => () => {
+  a = (a + 0x6D2B79F5) | 0
+  let x = Math.imul(a ^ (a >>> 15), 1 | a)
+  x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x
+  return ((x ^ (x >>> 14)) >>> 0) / 4294967296
+}
+const SUGGEST_Q = [0.5, 1, 1.5, 2]
+const SUGGEST_STARTS = 16
+
 /**
- * A day of dishes that lands near the target: { [mealId]: { r, q } } for the meals still open.
- * A meal with something logged is left alone, and so is one already picked unless `replace`.
- * Dishes batch-cooked this week come first, no dish twice while there is a choice, and portions
- * move by half a portion to close what is left. `seed` picks among the best days.
+ * A day of dishes that lands near the target in calories, protein, carbohydrate and fat:
+ * { [mealId]: { r, q } } for the meals still open. A meal with something logged is left alone, and
+ * so is one already picked unless `replace`. Dishes batch-cooked this week come first, no dish
+ * twice while there is a choice, whole portions before halves. Each `seed` leans towards other
+ * dishes, and `replace` away from the ones on the plate now, so there is always another idea.
+ *
+ * It starts from random days and changes one meal at a time (dish or portions) while that helps.
  */
 export function suggestDay(S, iso, { seed = 0, replace = false } = {}) {
-  const target = targetsOf(S) || { kcal: 2500, p: 120 }
+  const tg = targetsOf(S) || { kcal: 2500, p: 120, c: 330, f: 75 }
   const cooked = planOf(S)
   const day = dayMealsOf(S, iso)
   const open = day.filter(m => !m.eaten && !m.logged.length && (replace || !m.r))
   if (!open.length) return {}
-  const kept = totalsOf([...foodOn(S, iso), ...day.filter(m => m.r && !m.eaten && !open.includes(m)).map(m => portionOf(m.r, m.q))])
-  const taken = day.filter(m => m.r && !open.includes(m)).map(m => m.r.id)
+  const fixed = day.filter(m => m.r && !open.includes(m))
+  const kept = totalsOf([...foodOn(S, iso), ...fixed.filter(m => !m.eaten).map(m => portionOf(m.r, m.q))])
+  const now = new Set(open.filter(m => m.r).map(m => m.r.id))
+  const rnd = seeded(seed + 1)
   const all = recipesOf(S)
-  const choices = open.map(m => {
-    const fit = all.filter(r => r.kind.includes(kindOfMeal(m.meal.id)))
-    const turn = fit.map((r, i) => fit[(i + seed) % fit.length])
-    return [...turn.filter(r => cooked[r.id]), ...turn.filter(r => !cooked[r.id])].slice(0, SUGGEST_PER_MEAL)
-  })
-  const miss = (k, p) => Math.abs(k - target.kcal) / target.kcal + Math.max(0, target.p - p) / target.p
-  let days = []
-  const walk = (i, picks, k, p, extra) => {
-    if (i === choices.length) { days.push({ picks, cost: miss(k, p) + extra }); return }
-    for (const r of choices[i]) walk(i + 1, [...picks, r], k + r.k, p + r.p, extra + (picks.includes(r) || taken.includes(r.id) ? 1 : 0) - (cooked[r.id] ? 0.15 : 0))
+  const lean = Object.fromEntries(all.map(r => [r.id, rnd() * 0.12 + (now.has(r.id) ? 0.12 : 0) - (cooked[r.id] ? 0.4 : 0)]))
+  const choices = open.map(m => all.filter(r => r.kind.includes(kindOfMeal(m.meal.id))))
+  const cost = picks => {
+    const tot = { kcal: kept.k, p: kept.p, c: kept.c, f: kept.f }
+    const seen = new Set(fixed.map(m => m.r.id))
+    let extra = 0
+    for (const { r, q } of picks) {
+      tot.kcal += r.k * q; tot.p += r.p * q; tot.c += r.c * q; tot.f += r.f * q
+      extra += lean[r.id] + Math.abs(q - 1) * 0.08 + (seen.has(r.id) ? 1 : 0)
+      seen.add(r.id)
+    }
+    return dayMiss(tot, tg) + extra
   }
-  walk(0, [], kept.k, kept.p, 0)
-  days.sort((a, b) => a.cost - b.cost)
-  const { picks } = days[seed % Math.min(days.length, 12)]
-  const q = picks.map(() => 1)
-  const total = () => totalsOf([kept, ...picks.map((r, i) => portionOf(r, q[i]))])
-  for (let step = 0; step < picks.length * 2; step++) {
-    const now = total()
-    let best = null, least = miss(now.k, now.p) - 0.02
-    picks.forEach((r, i) => {
-      for (const d of [-0.5, 0.5]) {
-        if (q[i] + d < 0.5 || q[i] + d > 2) continue
-        const cost = miss(now.k + r.k * d, now.p + r.p * d)
-        if (cost < least) { least = cost; best = [i, d] }
+  let best = null, least = Infinity
+  for (let start = 0; start < SUGGEST_STARTS; start++) {
+    let picks = choices.map(list => ({ r: list[Math.floor(rnd() * list.length)], q: 1 }))
+    let c = cost(picks)
+    for (let better = true; better;) {
+      better = false
+      for (let i = 0; i < picks.length; i++) for (const r of choices[i]) for (const q of SUGGEST_Q) {
+        const next = picks.map((x, j) => (j === i ? { r, q } : x))
+        const cn = cost(next)
+        if (cn < c - 1e-9) { picks = next; c = cn; better = true }
       }
-    })
-    if (!best) break
-    q[best[0]] += best[1]
+    }
+    if (c < least) { least = c; best = picks }
   }
-  return Object.fromEntries(open.map((m, i) => [m.meal.id, { r: picks[i].id, q: q[i] }]))
+  return Object.fromEntries(open.map((m, i) => [m.meal.id, { r: best[i].r.id, q: best[i].q }]))
 }
 
 /* ---------------- sleep ---------------- */

@@ -115,6 +115,18 @@ describe('a whole day', () => {
       expect(Math.abs(tot.k - kcal) / kcal).toBeLessThan(0.1)
     }
   })
+  it('respects protein, carbohydrate and fat too, on small and large targets', () => {
+    for (const [kg, heightCm] of [[48, 170], [55, 175], [65, 180], [80, 183]]) for (let seed = 0; seed < 10; seed++) {
+      const s = { ...body, heightCm, bodyweight: [{ d: '2026-12-12', w: kg }] }
+      const tg = targetsOf(s)
+      const tot = dayPlanTotals({ ...s, dayMeals: fill(s, suggestDay(s, iso, { seed })) }, iso)
+      const off = (v, of) => Math.abs(v - of) / of
+      expect(off(tot.k, tg.kcal), `${kg} kg, kcal`).toBeLessThan(0.05)
+      expect(off(tot.p, tg.p), `${kg} kg, protein`).toBeLessThan(0.15)
+      expect(off(tot.c, tg.c), `${kg} kg, carbs`).toBeLessThan(0.15)
+      expect(off(tot.f, tg.f), `${kg} kg, fat`).toBeLessThan(0.2)
+    }
+  })
   it('has another idea, and prefers what is batch-cooked', () => {
     expect(suggestDay(S, iso, { seed: 1 })).not.toEqual(suggestDay(S, iso, { seed: 0 }))
     const picks = suggestDay({ ...S, mealPlan: { chili: { b: 1 }, salmon: { b: 1 } } }, iso)

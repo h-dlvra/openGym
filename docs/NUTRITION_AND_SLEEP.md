@@ -15,9 +15,10 @@ A module added in this fork (Settings → Modules → Nutrition and sleep, on by
 - **Check against the scale**: with three weeks of weigh-ins, the weekly rate is compared with the
   aim (+0.25 to +0.5 % a week to gain) and the page offers +150 or -150 kcal a day.
 - **My day** (Meal prep tab): a dish for every meal of today or tomorrow. "Suggest my day" fills
-  the open meals to land near the target, batch-cooked dishes first; any of them can be swapped or
+  the open meals to land near the target in calories, protein, carbs and fat, batch-cooked dishes
+  first; any of them can be swapped or
   its portions changed. Ticking a meal, here or under Today, writes it to the food log.
-- **Meal prep**: 16 recipes with a photo (breakfasts, snacks, main meals) plus your own, a batch
+- **Meal prep**: 28 recipes with a photo (breakfasts, snacks, main meals) plus your own, a batch
   count per recipe, what the batches give per day, and the summed shopping list (copy button). The
   list covers the batches, not the dishes picked under My day.
 - **Sleep**: bed and wake time and a 1 to 5 rating for last night, the last 14 nights against the
