@@ -51,7 +51,7 @@ export const KEY_CATEGORY = {
   dayNotes: ['notes'], exNotes: ['notes'], gymNotes: ['notes'], journalFolders: ['notes'],
   recoverySessions: ['workouts'], activities: ['workouts'],
   // Nutrition and sleep (fork): what you ate and slept sits with the body data.
-  fuel: ['bodyweight'], foodLog: ['bodyweight'], sleepLog: ['bodyweight'], mealPlan: ['plans'], recipes: ['plans'],
+  fuel: ['bodyweight'], foodLog: ['bodyweight'], sleepLog: ['bodyweight'], mealPlan: ['plans'], recipes: ['plans'], dayMeals: ['plans'],
   // Body facts the Tools page and the strength levels read (v1.4.5): personal, so not a setting
   // that rides along with a plans-only token.
   heightCm: ['bodyweight', 'measurements'], birthYear: ['bodyweight', 'measurements'], sex: ['bodyweight', 'measurements'],

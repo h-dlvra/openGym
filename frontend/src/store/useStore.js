@@ -107,8 +107,8 @@ export const DEF = {
   // (lib/daily-form.js), merged per day like dayNotes. `dailyForm` is its switch: undefined until
   // asked once, then true or false.
   dayForm: {},
-  // Nutrition, meal prep and sleep (lib/fuel.js): settings, then four maps stamped per entry.
-  fuel: null, foodLog: {}, sleepLog: {}, mealPlan: {}, recipes: {},
+  // Nutrition, meal prep and sleep (lib/fuel.js): settings, then five maps stamped per entry.
+  fuel: null, foodLog: {}, sleepLog: {}, mealPlan: {}, recipes: {}, dayMeals: {},
   // Body measurements (#82, #699): one check-in per day; canonical cm, kg or % according to
   // the field's unit (lib/measurements.js); merged like weigh-ins (lib/sync-merge.js).
   measurements: [], measurementEnabled: null, customMeasurements: [],

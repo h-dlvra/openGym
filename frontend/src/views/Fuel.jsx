@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -9,7 +9,8 @@ import { MOBILE, syncReminder } from '../lib/mobile.js'
 import { weightRate } from '../lib/bodyweight.js'
 import {
   fuelOf, targetsOf, missingFacts, latestKg, ageOf, rateAdvice, foodOn, totalsOf, withFood, foodDays, QUICK_FOODS,
-  recipesOf, withRecipe, planOf, withPlan, shoppingList, planTotals, ACTIVITY, GOAL_SURPLUS, DEFAULT_MEALS,
+  recipesOf, withRecipe, planOf, withPlan, shoppingList, planTotals, KINDS, BUILT_IN,
+  kindOfMeal, dayMealsOf, withDayMeal, dayPlanTotals, suggestDay, portionOf, plannedFoodId, ACTIVITY, GOAL_SURPLUS, DEFAULT_MEALS,
   readNight, withNight, sleepDays, sleepAverage, sleepDebt, sleptHours, bedFor, wakeFor,
 } from '../lib/fuel.js'
 import Icon from '../components/Icon.jsx'
@@ -18,7 +19,7 @@ import { Button, Segmented, Stepper, Switch } from '../components/ui.jsx'
 import { bwSheet } from '../sheets.jsx'
 
 // Nutrition and sleep (fork addition; lib/fuel.js holds the rules): Today (what you ate against
-// the target your goal needs), Meal prep (the week's batches and their shopping list), Sleep (last
+// the target your goal needs), Meal prep (the day planned ahead, the week's batches and their shopping list), Sleep (last
 // night and the two weeks before) and Setup (body facts, goal, meal times and reminders).
 
 const store = () => useStore.getState()
@@ -55,12 +56,35 @@ function Bars({ rows, goal, unit, tint, label }) {
   </div>
 }
 
+const nameOf = r => (r.own ? r.n : t(r.n))
+const KIND_LABEL = { breakfast: 'Breakfast', snack: 'Snacks', main: 'Main meals' }
+
+// A dish's photo (public/meals, one per built-in recipe). Your own recipes get a plain tile.
+function MealPhoto({ r, small }) {
+  const cls = 'fuel-photo' + (small ? ' sm' : '')
+  return BUILT_IN.has(r.id)
+    ? <img className={cls} src={'meals/' + r.id + '.webp'} alt="" loading="lazy" decoding="async" />
+    : <span className={cls} aria-hidden="true"><Icon name="apple" /></span>
+}
+
+// Ticking a planned meal writes it to the food log; a second tap takes it out again.
+function toggleEaten(iso, m) {
+  const id = plannedFoodId(iso, m.meal.id)
+  update(s => { s.foodLog = withFood(s.foodLog, id, m.eaten ? null : { d: iso, n: nameOf(m.r), ...portionOf(m.r, m.q), meal: m.meal.id }) })
+  toast(m.eaten ? t('Removed') : t('Added: {0}', nameOf(m.r)))
+}
+const EatenButton = ({ iso, m }) => <button type="button" className={'iconbtn fuel-eat' + (m.eaten ? ' on' : '')} aria-pressed={m.eaten}
+  aria-label={t('I ate it') + ': ' + nameOf(m.r)} onClick={() => toggleEaten(iso, m)}><Icon name="check" /></button>
+
 /* ---------------- add food ---------------- */
 
 function AddFood({ iso, meal, close }) {
   const S = useStore(s => s.S)
   const [f, setF] = useState({ n: '', k: '', p: '', c: '', fat: '' })
   const [portion, setPortion] = useState(1)
+  // The dishes made for this meal come first.
+  const fits = r => (meal && r.kind.includes(kindOfMeal(meal)) ? 0 : 1)
+  const dishes = recipesOf(S).sort((a, b) => fits(a) - fits(b))
   const add = (x, n = x.n) => {
     const id = uid()
     update(s => { s.foodLog = withFood(s.foodLog, id, { d: iso, n, k: x.k * portion, p: x.p * portion, c: (x.c || 0) * portion, f: (x.f || 0) * portion, meal }) })
@@ -78,11 +102,11 @@ function AddFood({ iso, meal, close }) {
     <h3>{t('Add food')}</h3>
     <div className="row between small" style={{ margin: '4px 0 10px' }}>
       <span className="dim">{t('Portions')}</span>
-      <Stepper value={portion} step={0.5} min={0.5} max={5} onChange={setPortion} ariaLabel={t('Portions')} />
+      <Stepper value={portion} step={0.5} min={0.5} max={5} onChange={setPortion} className="fuel-stp" ariaLabel={t('Portions')} />
     </div>
     <h4 className="sec">{t('Meal prep')}</h4>
-    <div className="chips">{recipesOf(S).map(r => <button key={r.id} type="button" className="chip nocap" onClick={() => add(r, r.own ? r.n : t(r.n))}>
-      {r.own ? r.n : t(r.n)} <span className="dim">{r.k}</span></button>)}</div>
+    <div className="chips">{dishes.map(r => <button key={r.id} type="button" className="chip nocap" onClick={() => add(r, nameOf(r))}>
+      {nameOf(r)} <span className="dim">{r.k}</span></button>)}</div>
     <h4 className="sec">{t('Quick add')}</h4>
     <div className="chips">{QUICK_FOODS.map(q => <button key={q.id} type="button" className="chip nocap" onClick={() => add(q, t(q.n))}>
       {t(q.n)} <span className="dim">{q.k}</span></button>)}</div>
@@ -116,6 +140,7 @@ function Today({ S, go }) {
     ui().toast(t('Removed'), was ? { action: t('Undo'), onAction: () => update(s => { s.foodLog = { ...s.foodLog, [id]: { ...was, _ts: Date.now() } } }) } : undefined)
   }
   const slots = [...fu.meals, { id: null, label: 'Other' }]
+  const planned = Object.fromEntries(dayMealsOf(S, iso).filter(m => m.r && !m.eaten).map(m => [m.meal.id, m]))
   const today = iso === todayISO()
   return <>
     <div className="card">
@@ -153,6 +178,11 @@ function Today({ S, go }) {
       return <div key={m.id || 'other'} className="card fuel-meal">
         <CardHead icon="apple" tint="var(--green)" title={t(m.label)} sub={m.time ? m.time + (list.length ? ' · ' + sum.k + ' kcal · ' + sum.p + ' g ' + t('protein') : '') : sum.k + ' kcal'}
           action={<Button size="sm" icon="plus" onClick={() => addFoodSheet(iso, m.id)}>{t('Add')}</Button>} />
+        {planned[m.id] && <div className="list"><div className="item">
+          <MealPhoto r={planned[m.id].r} small />
+          <div className="grow"><div className="tt">{nameOf(planned[m.id].r)}</div><div className="ss">{t('Planned')} · {portionOf(planned[m.id].r, planned[m.id].q).k} kcal</div></div>
+          <EatenButton iso={iso} m={planned[m.id]} />
+        </div></div>}
         {list.length > 0 && <div className="list">{list.map(x => <div key={x.id} className="item">
           <div className="grow"><div className="tt">{x.n}</div><div className="ss">{x.k} kcal · {x.p} g {t('protein')}</div></div>
           <button className="iconbtn" aria-label={t('Remove')} onClick={() => remove(x.id)}><Icon name="xmark" /></button>
@@ -171,13 +201,13 @@ function Today({ S, go }) {
 /* ---------------- meal prep ---------------- */
 
 function OwnRecipe({ close, initial }) {
-  const [r, setR] = useState(initial || { n: '', portions: 4, k: '', p: '', c: '', f: '', ing: '' })
+  const [r, setR] = useState(initial || { n: '', portions: 4, k: '', p: '', c: '', f: '', ing: '', kind: ['main'] })
   const save = () => {
     const ing = String(r.ing || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
       const m = l.match(/^([\d.,]+)\s*([a-zA-Zµ]*)\s+(.+)$/)
       return m ? { q: numIn(m[1]), u: m[2] || '', n: m[3] } : { q: 1, u: '', n: l }
     })
-    const rec = { n: r.n, portions: numIn(r.portions), k: numIn(r.k), p: numIn(r.p) || 0, c: numIn(r.c) || 0, f: numIn(r.f) || 0, ing }
+    const rec = { n: r.n, portions: numIn(r.portions), k: numIn(r.k), p: numIn(r.p) || 0, c: numIn(r.c) || 0, f: numIn(r.f) || 0, ing, kind: r.kind }
     if (!rec.n?.trim() || !rec.portions || rec.k == null) { toast(t('A name, the portions and the calories per portion are needed.')); return }
     update(s => { s.recipes = withRecipe(s.recipes, r.id || uid(), rec) })
     close()
@@ -187,6 +217,9 @@ function OwnRecipe({ close, initial }) {
     <h3>{t('Your recipe')}</h3>
     <div className="fuel-form">
       {inp('n', t('Name'), 'text')}
+      <div className="chips fit">{KINDS.map(k => { const on = r.kind.includes(k)
+        return <button key={k} type="button" className={'chip nocap' + (on ? ' on' : '')} aria-pressed={on}
+          onClick={() => setR({ ...r, kind: on ? r.kind.filter(x => x !== k) : [...r.kind, k] })}>{t(KIND_LABEL[k])}</button> })}</div>
       <div className="fuel-grid4">{inp('portions', t('Portions'))}{inp('k', t('kcal per portion'))}{inp('p', t('Protein g'))}{inp('c', t('Carbs g'))}</div>
       <textarea className="input" rows={5} value={r.ing} placeholder={t('One ingredient per line for the whole batch, like: 500 g chicken')} aria-label={t('Ingredients')}
         onChange={e => setR({ ...r, ing: e.target.value })} />
@@ -196,6 +229,74 @@ function OwnRecipe({ close, initial }) {
   </>
 }
 
+// The dish of one meal: how many portions, or another one from the recipes that suit it.
+function PickDish({ iso, meal, close }) {
+  const S = useStore(s => s.S)
+  const m = dayMealsOf(S, iso).find(x => x.meal.id === meal)
+  const [kind, setKind] = useState(kindOfMeal(meal))
+  const set = pick => update(s => { s.dayMeals = withDayMeal(s.dayMeals, iso, meal, pick) })
+  return <>
+    <h3>{t('Choose a dish')}</h3>
+    {m?.r && <div className="fuel-form" style={{ marginBottom: 12 }}>
+      <div className="row between small"><span>{t('Portions')}</span>
+        <Stepper value={m.q} step={0.5} min={0.5} max={5} className="fuel-stp" onChange={q => set({ r: m.r.id, q })} ariaLabel={t('Portions')} /></div>
+      <Button size="sm" variant="ghost" icon="trash" onClick={() => { set(null); close() }}>{t('Remove')}</Button>
+    </div>}
+    <KindChips value={kind} onChange={setKind} />
+    <div className="list">{recipesOf(S).filter(r => !kind || r.kind.includes(kind)).map(r => <button key={r.id} type="button" className="item fuel-pick" aria-pressed={m?.r?.id === r.id}
+      onClick={() => { set({ r: r.id, q: m?.r?.id === r.id ? m.q : 1 }); close() }}>
+      <MealPhoto r={r} />
+      <span className="grow"><span className="tt">{nameOf(r)}</span><span className="ss">{r.k} kcal · {r.p} g {t('protein')}</span></span>
+      {m?.r?.id === r.id && <Icon name="check" />}
+    </button>)}</div>
+  </>
+}
+
+const KindChips = ({ value, onChange }) => <div className="chips fit" style={{ marginBottom: 8 }}>{[null, ...KINDS].map(k => <button key={k || 'all'} type="button"
+  className={'chip nocap' + (value === k ? ' on' : '')} aria-pressed={value === k} onClick={() => onChange(k)}>{k ? t(KIND_LABEL[k]) : t('All')}</button>)}</div>
+
+function MyDay({ S }) {
+  const today = todayISO()
+  const [iso, setIso] = useState(today)
+  const [seed, setSeed] = useState(0)
+  const day = dayMealsOf(S, iso)
+  const tg = targetsOf(S)
+  const tot = dayPlanTotals(S, iso)
+  const open = day.some(m => !m.r && !m.logged.length)
+  const suggest = replace => {
+    const next = replace ? seed + 1 : seed
+    setSeed(next)
+    const picks = suggestDay(store().S, iso, { seed: next, replace })
+    update(s => { for (const [meal, pick] of Object.entries(picks)) s.dayMeals = withDayMeal(s.dayMeals, iso, meal, pick) })
+  }
+  const pick = meal => ui().openSheet(close => <PickDish iso={iso} meal={meal} close={close} />)
+  return <div className="card">
+    <CardHead icon="calendar" tint="var(--green)" title={t('My day')} sub={t('Plan every meal in one go, then tick each one as you eat it.')} />
+    <Segmented value={iso} onChange={setIso} options={[{ value: today, label: t('Today') }, { value: shiftDay(today, 1), label: t('Tomorrow') }]} />
+    {tot.k > 0 && <>
+      <Meter label={t('Calories')} value={tot.k} of={tg?.kcal} unit="kcal" tint="var(--acc)" />
+      <Meter label={t('Protein')} value={tot.p} of={tg?.p} unit="g" tint="var(--red)" />
+    </>}
+    <div className="row" style={{ gap: 8, marginTop: 10 }}>
+      {open && <Button variant="primary" icon="sparkles" onClick={() => suggest(false)}>{t('Suggest my day')}</Button>}
+      {day.some(m => m.r && !m.eaten) && <Button variant="tinted" icon="shuffle" onClick={() => suggest(true)}>{t('Another idea')}</Button>}
+    </div>
+    <div className="list fuel-day">{day.map(m => {
+      const food = m.r ? portionOf(m.r, m.q) : null
+      const other = m.logged.map(x => x.n).join(', ')
+      return <div key={m.meal.id} className={'item' + (m.eaten ? ' eaten' : '')}>
+        <button type="button" className="fuel-open" disabled={m.eaten} onClick={() => pick(m.meal.id)}>
+          {m.r ? <MealPhoto r={m.r} /> : <span className="fuel-photo empty" aria-hidden="true"><Icon name="plus" /></span>}
+          <span className="grow"><span className="ss">{t(m.meal.label)} · {m.meal.time}</span>
+            <span className="tt">{m.r ? nameOf(m.r) : other || t('Choose a dish')}</span>
+            {food && <span className="ss">{m.q !== 1 ? m.q + ' × · ' : ''}{food.k} kcal · {food.p} g {t('protein')}</span>}</span>
+        </button>
+        {m.r && iso === today && <EatenButton iso={iso} m={m} />}
+      </div>
+    })}</div>
+  </div>
+}
+
 function Prep({ S }) {
   const recipes = recipesOf(S)
   const plan = planOf(S)
@@ -203,13 +304,15 @@ function Prep({ S }) {
   const tot = planTotals(S)
   const tg = targetsOf(S)
   const [got, setGot] = useState({})
+  const [kind, setKind] = useState(null)
   const setB = (id, b) => update(s => { s.mealPlan = withPlan(s.mealPlan, id, b) })
   const copy = async () => {
     const text = list.map(i => '- ' + (i.q ? i.q + (i.u ? ' ' + i.u : '') + ' ' : '') + t(i.n)).join('\n')
     if (await copyText(text)) toast(t('Shopping list copied'))
   }
-  const editOwn = r => ui().openSheet(close => <OwnRecipe close={close} initial={{ id: r.id, n: r.n, portions: r.portions, k: r.k, p: r.p, c: r.c, f: r.f, ing: r.ing.map(i => `${i.q} ${i.u} ${i.n}`.replace(/\s+/g, ' ')).join('\n') }} />)
+  const editOwn = r => ui().openSheet(close => <OwnRecipe close={close} initial={{ id: r.id, n: r.n, portions: r.portions, k: r.k, p: r.p, c: r.c, f: r.f, kind: r.kind, ing: r.ing.map(i => `${i.q} ${i.u} ${i.n}`.replace(/\s+/g, ' ')).join('\n') }} />)
   return <>
+    <MyDay S={S} />
     <div className="card">
       <CardHead icon="clipboard" tint="var(--orange)" title={t('This week')}
         sub={tot.portions ? t('{0} portions, about {1} kcal and {2} g of protein a day', tot.portions, tot.perDay.k, tot.perDay.p) : t('Pick what you cook on Sunday. Two or three recipes cover most of the week.')} />
@@ -218,12 +321,17 @@ function Prep({ S }) {
     <div className="card">
       <CardHead icon="list" title={t('Recipes')} sub={t('Per portion. Typical values, check your labels.')}
         action={<Button size="sm" icon="plus" onClick={() => ui().openSheet(close => <OwnRecipe close={close} />)}>{t('Recipe')}</Button>} />
-      <div className="list">{recipes.map(r => <div key={r.id} className="item">
-        <div className="grow" {...(r.own ? { onClick: () => editOwn(r), role: 'button', tabIndex: 0 } : {})}>
-          <div className="tt">{r.own ? r.n : t(r.n)}</div>
-          <div className="ss">{tn('{0} portion', '{0} portions', r.portions)} · {r.k} kcal · {r.p} g {t('protein')}</div>
+      <KindChips value={kind} onChange={setKind} />
+      <div className="list">{recipes.filter(r => !kind || r.kind.includes(kind)).map(r => <div key={r.id} className="item fuel-recipe">
+        <MealPhoto r={r} />
+        <div className="grow">
+          <div {...(r.own ? { onClick: () => editOwn(r), role: 'button', tabIndex: 0 } : {})}>
+            <div className="tt">{nameOf(r)}</div>
+            <div className="ss">{tn('{0} portion', '{0} portions', r.portions)} · {r.k} kcal · {r.p} g {t('protein')}</div>
+          </div>
+          <div className="row between small"><span className="dim">{t('Batches')}</span>
+            <Stepper value={plan[r.id] || 0} min={0} max={10} step={1} decimal={false} className="fuel-stp" onChange={b => setB(r.id, b)} ariaLabel={t('Batches of {0}', nameOf(r))} /></div>
         </div>
-        <Stepper value={plan[r.id] || 0} min={0} max={10} step={1} decimal={false} onChange={b => setB(r.id, b)} ariaLabel={t('Batches of {0}', r.own ? r.n : t(r.n))} />
       </div>)}</div>
     </div>
     {list.length > 0 && <div className="card">
@@ -316,9 +424,9 @@ function Setup({ S }) {
         <div className="grow"><div className="tt">{t(a.label)}</div><div className="ss">{t(a.sub)}</div></div>
       </label>)}</div>
       <div className="row between small" style={{ marginTop: 10 }}><span>{t('Daily surplus, kcal')}</span>
-        <Stepper value={fu.surplus} step={50} min={-1000} max={1000} decimal={false} onChange={v => setFuel({ surplus: v })} ariaLabel={t('Daily surplus, kcal')} /></div>
+        <Stepper value={fu.surplus} className="fuel-stp" step={50} min={-1000} max={1000} decimal={false} onChange={v => setFuel({ surplus: v })} ariaLabel={t('Daily surplus, kcal')} /></div>
       <div className="row between small" style={{ marginTop: 10 }}><span>{t('Protein, g per kg')}</span>
-        <Stepper value={fu.proteinPerKg} step={0.1} min={1.2} max={2.5} onChange={v => setFuel({ proteinPerKg: Math.round(v * 10) / 10 })} ariaLabel={t('Protein, g per kg')} /></div>
+        <Stepper value={fu.proteinPerKg} className="fuel-stp" step={0.1} min={1.2} max={2.5} onChange={v => setFuel({ proteinPerKg: Math.round(v * 10) / 10 })} ariaLabel={t('Protein, g per kg')} /></div>
       <label className="small" style={{ display: 'block', marginTop: 10 }}>{t('Your own calorie target (optional)')}
         <input className="input" inputMode="numeric" defaultValue={fu.kcal || ''} placeholder={tg?.tdee ? String(tg.tdee + fu.surplus) : '3000'}
           onBlur={e => setFuel({ kcal: numIn(e.target.value) })} /></label>
@@ -356,7 +464,7 @@ export default function Fuel() {
   const [params, setParams] = useSearchParams()
   const tab = TABS.includes(params.get('tab')) ? params.get('tab') : (missingFacts(S).length && !S.fuel?.kcal ? 'setup' : 'today')
   const go = id => setParams({ tab: id }, { replace: true })
-  const labels = useMemo(() => ({ today: t('Today'), prep: t('Meal prep'), sleep: t('Sleep'), setup: t('Setup') }), [])
+  const labels = { today: t('Today'), prep: t('Meal prep'), sleep: t('Sleep'), setup: t('Setup') }
   return <div className="narrow fuel">
     <div className="hdr">
       <button className="iconbtn" data-back="/home" onClick={() => nav('/home')} aria-label={t('Home')}><Icon name="chevronLeft" /></button>

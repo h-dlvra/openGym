@@ -4917,3 +4917,19 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .fuel-target{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
 .fuel-target div{display:grid;background:var(--surface-2);border-radius:var(--r-sm);padding:8px 10px}
 .fuel-target b{font-size:var(--fs-title3)}
+/* A stepper beside text keeps its own width: its number field is width:100%, so left to itself it
+   took the whole row and squeezed the recipe's name to one word a line. */
+.fuel-stp{flex:none;width:128px}
+.fuel-photo{flex:none;width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--surface-3);color:var(--label-2);display:grid;place-items:center;font-size:var(--fs-title2)}
+.fuel-photo.sm{width:48px;height:48px;border-radius:10px}
+.fuel-photo.empty{background:none;border:1.5px dashed var(--label-3)}
+.fuel-day{margin-top:10px}
+.fuel-day .fuel-photo{width:60px;height:60px}
+.fuel-day .item,.item.fuel-recipe,#modal-root .item.fuel-pick{padding-inline:0}
+.item.fuel-recipe{align-items:flex-start}
+.item.fuel-recipe .stp{margin-top:6px}
+.fuel-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:start}
+.fuel-open .grow>span,.fuel-pick .grow>span{display:block}
+.fuel-day .eaten .fuel-open{opacity:.6}
+.fuel-eat{flex:none;color:var(--label-2);box-shadow:inset 0 0 0 1.5px var(--label-3)}
+.fuel-eat.on{box-shadow:none;background:var(--green);color:var(--on-green)}

@@ -1,7 +1,9 @@
+import { existsSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import {
   fuelOf, targetsOf, missingFacts, bmr, rateAdvice, foodOn, totalsOf, withFood, foodDays,
-  recipesOf, withRecipe, planOf, withPlan, shoppingList, planTotals,
+  recipesOf, withRecipe, planOf, withPlan, shoppingList, planTotals, RECIPES, KINDS,
+  dayMealsOf, withDayMeal, dayPlanTotals, suggestDay, plannedFoodId, kindOfMeal,
   sleptHours, readNight, withNight, sleepDays, sleepAverage, sleepDebt, wakeFor, bedFor,
   buildFuelNotifications, FUEL_ID_BASE, FUEL_PER_DAY,
 } from './fuel.js'
@@ -80,6 +82,58 @@ describe('meal prep', () => {
     expect(tot.portions).toBe(4 + 10)
     expect(tot.k).toBe(740 * 4 + 620 * 10)
     expect(planOf({ mealPlan: withPlan(plan, 'chili', 0, 2) })).toEqual({ 'chicken-rice': 1 })
+  })
+})
+
+describe('recipes for every meal', () => {
+  it('has a photo and a kind for each, and several to choose from per kind', () => {
+    for (const r of RECIPES) {
+      expect(existsSync(new URL(`../../public/meals/${r.id}.webp`, import.meta.url)), r.id).toBe(true)
+      expect(r.kind.length && r.kind.every(k => KINDS.includes(k)), r.id).toBe(true)
+      // calories and macros agree (4/4/9), so a typo in one of them shows
+      expect(Math.abs(r.p * 4 + r.c * 4 + r.f * 9 - r.k) / r.k, r.id).toBeLessThan(0.1)
+    }
+    for (const k of KINDS) expect(RECIPES.filter(r => r.kind.includes(k)).length).toBeGreaterThanOrEqual(5)
+  })
+  it('keeps the kind of your own recipe, a main meal when there is none', () => {
+    const m = withRecipe(withRecipe({}, 'a', { n: 'A', portions: 1, k: 300, kind: ['snack'] }, 1), 'b', { n: 'B', portions: 1, k: 300 }, 1)
+    expect(recipesOf({ recipes: m }).slice(-2).map(r => r.kind)).toEqual([['snack'], ['main']])
+  })
+})
+
+describe('a whole day', () => {
+  const iso = '2026-12-13'
+  const S = { ...body, fuel: { kcal: 3000 } }
+  const fill = (s, picks) => Object.entries(picks).reduce((m, [meal, p]) => withDayMeal(m, iso, meal, p, 1), s.dayMeals || {})
+  it('fills every meal with a dish that suits it, close to the target, with no dish twice', () => {
+    for (const kcal of [2000, 2500, 3000, 3600]) for (let seed = 0; seed < 12; seed++) {
+      const s = { ...S, fuel: { kcal } }
+      const day = dayMealsOf({ ...s, dayMeals: fill(s, suggestDay(s, iso, { seed })) }, iso)
+      expect(day.every(m => m.r.kind.includes(kindOfMeal(m.meal.id)))).toBe(true)
+      expect(new Set(day.map(m => m.r.id)).size).toBe(5)
+      const tot = dayPlanTotals({ ...s, dayMeals: fill(s, suggestDay(s, iso, { seed })) }, iso)
+      expect(Math.abs(tot.k - kcal) / kcal).toBeLessThan(0.1)
+    }
+  })
+  it('has another idea, and prefers what is batch-cooked', () => {
+    expect(suggestDay(S, iso, { seed: 1 })).not.toEqual(suggestDay(S, iso, { seed: 0 }))
+    const picks = suggestDay({ ...S, mealPlan: { chili: { b: 1 }, salmon: { b: 1 } } }, iso)
+    expect([picks.lunch.r, picks.dinner.r].sort()).toEqual(['chili', 'salmon'])
+  })
+  it('leaves picked, logged and eaten meals alone', () => {
+    let s = { ...S, dayMeals: withDayMeal({}, iso, 'lunch', { r: 'chili', q: 1.5 }, 1) }
+    expect(suggestDay(s, iso).lunch).toBeUndefined()
+    expect(suggestDay(s, iso, { replace: true }).lunch).toBeTruthy()
+    s = { ...s, foodLog: withFood({}, 'x', { d: iso, n: 'Toast', k: 300, meal: 'breakfast' }, 1) }
+    expect(suggestDay(s, iso, { replace: true }).breakfast).toBeUndefined()
+    s = { ...s, foodLog: withFood(s.foodLog, plannedFoodId(iso, 'lunch'), { d: iso, n: 'Chili', k: 930, meal: 'lunch' }, 1) }
+    expect(suggestDay(s, iso, { replace: true }).lunch).toBeUndefined()
+    // eaten once: the portion counts from the log, not a second time from the plan
+    expect(dayPlanTotals(s, iso).k).toBe(1230)
+    expect(dayMealsOf(s, iso).find(m => m.meal.id === 'lunch')).toMatchObject({ eaten: true, q: 1.5, logged: [] })
+  })
+  it('clears a pick with a stamp', () => {
+    expect(withDayMeal({ [iso + '|lunch']: { r: 'chili', q: 1, _ts: 1 } }, iso, 'lunch', null, 2)).toEqual({ [iso + '|lunch']: { _ts: 2 } })
   })
 })
 
