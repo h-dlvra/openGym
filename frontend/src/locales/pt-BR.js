@@ -5,6 +5,22 @@ import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
   // --- Meal prep: the day planned ahead ---
+  "Banana and raisin porridge": "Mingau de aveia com banana e passas",
+  "Crêpes with jam and red berries": "Crepes com geleia e frutas vermelhas",
+  "Peanut butter and jam sandwich": "Sanduíche de pasta de amendoim e geleia",
+  "Mango and banana smoothie": "Vitamina de manga e banana",
+  "Fruit salad with honey": "Salada de frutas com mel",
+  "Pasta with tomato sauce": "Macarrão ao molho de tomate",
+  "Chickpea curry with rice": "Curry de grão-de-bico com arroz",
+  "Vegetable couscous": "Cuscuz marroquino de legumes",
+  "Gnocchi with tomato sauce": "Nhoque ao molho de tomate",
+  "Jam": "Geleia",
+  "Mixed fruit": "Frutas variadas",
+  "Orange juice": "Suco de laranja",
+  "Couscous (dry)": "Cuscuz marroquino (seco)",
+  "Courgette": "Abobrinha",
+  "Gnocchi": "Nhoque",
+  "Mozzarella": "Muçarela",
   "My day": "Meu dia",
   "Plan every meal in one go, then tick each one as you eat it.": "Planeje todas as refeições de uma vez e marque cada uma quando comer.",
   "Suggest my day": "Sugerir meu dia",
