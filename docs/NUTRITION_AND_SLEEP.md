@@ -14,8 +14,12 @@ A module added in this fork (Settings → Modules → Nutrition and sleep, on by
   your own overrides the estimate.
 - **Check against the scale**: with three weeks of weigh-ins, the weekly rate is compared with the
   aim (+0.25 to +0.5 % a week to gain) and the page offers +150 or -150 kcal a day.
-- **Meal prep**: seven batch recipes for a gaining week plus your own, a batch count per recipe,
-  what the batches give per day, and the summed shopping list (copy button).
+- **My day** (Meal prep tab): a dish for every meal of today or tomorrow. "Suggest my day" fills
+  the open meals to land near the target, batch-cooked dishes first; any of them can be swapped or
+  its portions changed. Ticking a meal, here or under Today, writes it to the food log.
+- **Meal prep**: 16 recipes with a photo (breakfasts, snacks, main meals) plus your own, a batch
+  count per recipe, what the batches give per day, and the summed shopping list (copy button). The
+  list covers the batches, not the dishes picked under My day.
 - **Sleep**: bed and wake time and a 1 to 5 rating for last night, the last 14 nights against the
   goal, the week's average and sleep owed, and when to go to bed for a wake-up time.
 - **Reminders** (phone app): one notification per meal time and one 30 minutes before bedtime,
@@ -27,7 +31,8 @@ A module added in this fork (Settings → Modules → Nutrition and sleep, on by
 | --- | --- |
 | Rules (targets, food log, recipes, shopping list, sleep, reminders) | `frontend/src/lib/fuel.js`, tested in `fuel.test.js` |
 | Page and Home card | `frontend/src/views/Fuel.jsx`, `components/FuelHomeCard.jsx` |
-| Stored keys | `fuel` (settings), `foodLog`, `sleepLog`, `mealPlan`, `recipes`: stamped per entry in `lib/sync-merge.js` and `api/sync-stamps.js` |
+| Stored keys | `fuel` (settings), `foodLog`, `sleepLog`, `mealPlan`, `recipes`, `dayMeals`: stamped per entry in `lib/sync-merge.js` and `api/sync-stamps.js` |
+| Dish photos | `frontend/public/meals/<recipe id>.webp`, credits in `NOTICE.md` |
 | Notifications | `lib/mobile.js` `syncReminder` (ids 3000 to 3055) |
 | Module switch and search | `lib/modules.js`, `lib/modules-copy.js`, `views/settings-pages.js` |
 

@@ -67,10 +67,29 @@ describe('Nutrition and sleep', () => {
   it('plans a batch and lists what to buy', () => {
     seed(body)
     const host = render(<Fuel />, '/fuel?tab=prep')
-    const plus = host.querySelector('.list .item .stepper button:last-child, .list .item button[aria-label*="Increase"], .list .item button:last-of-type')
+    const plus = host.querySelector('.fuel-recipe .stp button:last-child')
     act(() => { plus.click() })
     expect(Object.keys(planOf(S()))).toHaveLength(1)
     expect(host.textContent).toContain('Shopping list')
+  })
+
+  it('plans the whole day in one tap, then logs a meal when it is ticked', () => {
+    seed(body)
+    const host = render(<Fuel />, '/fuel?tab=prep')
+    click(host, 'Suggest my day')
+    expect(host.querySelectorAll('.fuel-day img')).toHaveLength(5)
+    act(() => { host.querySelector('.fuel-day .fuel-eat').click() })
+    expect(foodOn(S(), todayISO())).toMatchObject([{ meal: 'breakfast' }])
+    act(() => { host.querySelector('.fuel-day .fuel-eat').click() })
+    expect(foodOn(S(), todayISO())).toEqual([])
+  })
+
+  it('swaps a dish and shows the plan under Today', () => {
+    seed(body)
+    const host = render(<Fuel />, '/fuel?tab=prep')
+    act(() => { host.querySelector('.fuel-day .fuel-open').click() })
+    click(topSheet(), 'Banana oat pancakes')
+    expect(render(<Fuel />, '/fuel?tab=today').querySelector('.fuel-meal').textContent).toContain('Banana oat pancakes')
   })
 
   it('saves last night', () => {

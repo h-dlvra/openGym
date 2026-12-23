@@ -44,6 +44,29 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Meal photos
+
+The dish photos in `frontend/public/meals/` are not covered by the AGPL. These are by their
+Flickr authors under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), found through the
+Open Images dataset, cropped to a square and resized:
+
+| File | Photo | Author |
+| --- | --- | --- |
+| `oats` | [oatmeal with banana](https://www.flickr.com/photos/functoruser/2276800807) | [Chris Phan](https://www.flickr.com/people/functoruser/) |
+| `shake` | [Hmmm Proteinicious](https://www.flickr.com/photos/adampieniazek/2769034215) | [Adam Pieniazek](https://www.flickr.com/people/adampieniazek/) |
+| `eggs-toast` | [Day 82/365 - Waking up to this](https://www.flickr.com/photos/123012464@N05/14940142231) | [Natasia Causse](https://www.flickr.com/people/123012464@N05/) |
+| `pancakes` | [Desayuno](https://www.flickr.com/photos/jf10/2580429915) | [JF10](https://www.flickr.com/people/jf10/) |
+| `skyr-bowl` | [Granola Parfait at Seminyak Kitchen](https://www.flickr.com/photos/rodeime/15041951715) | [Roderick Eime](https://www.flickr.com/people/rodeime/) |
+| `burritos` | [Vegetables-filled wrap - Vegan!](https://www.flickr.com/photos/suzettesuzette/4724722231) | [Suzette - www.suzette.nu](https://www.flickr.com/people/suzettesuzette/) |
+| `energy-balls` | [Homemade Ferarro Rochers](https://www.flickr.com/photos/dogbomb/2399220078) | [Simon Brass](https://www.flickr.com/people/dogbomb/) |
+| `rice-pudding` | [DSC04697](https://www.flickr.com/photos/satanoid/161704359) | [satanoid](https://www.flickr.com/people/satanoid/) |
+| `tuna-sandwich` | [Tuna Melt 3](https://www.flickr.com/photos/mosespreciado/6870374851) | [mosespreciado](https://www.flickr.com/people/mosespreciado/) |
+| `banana-bread` | [Banana Bread French Toast](https://www.flickr.com/photos/thrivingveg/10233964055) | [Scott Veg](https://www.flickr.com/people/thrivingveg/) |
+| `almonds-chocolate` | [May 12, 2013 at 12:53PM](https://www.flickr.com/photos/aryaziai/8731999161) | [Arya Ziai](https://www.flickr.com/people/aryaziai/) |
+
+`chicken-rice`, `bolognese`, `chili`, `salmon` and `omelette` were generated with Canva's AI image
+tool.
+
 ## Exercise media (stills and animations)
 
 The exercise stills and animations in `catalogue/media/` (and inside the published container

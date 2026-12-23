@@ -4,6 +4,19 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  // --- Meal prep: the day planned ahead ---
+  "My day": "Meu dia",
+  "Plan every meal in one go, then tick each one as you eat it.": "Planeje todas as refeições de uma vez e marque cada uma quando comer.",
+  "Suggest my day": "Sugerir meu dia",
+  "Scrambled eggs on toast": "Ovos mexidos com torrada",
+  "Skyr, granola and red berries": "Skyr, granola e frutas vermelhas",
+  "Tuna sandwich": "Sanduíche de atum",
+  "Almonds and dark chocolate": "Amêndoas e chocolate amargo",
+  "Red berries": "Frutas vermelhas",
+  "Red pepper": "Pimentão vermelho",
+  "Dark chocolate": "Chocolate amargo",
+  "Cream cheese": "Cream cheese",
+  "Pudding rice (dry)": "Arroz para arroz-doce (cru)",
   "Have a look": "Dar uma olhada",
   "News about it lands in #announcements on the openGym Discord. Come say hi.": "As novidades chegam no #announcements do Discord do openGym. Passa lá e dá um oi.",
   "Join the Discord": "Entrar no Discord",
